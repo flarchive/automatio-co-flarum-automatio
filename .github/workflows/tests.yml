@@ -1,0 +1,55 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Flarum
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { flarum: "^2.0", php: "8.4" }
+          - { flarum: "^2.0", php: "8.3" }
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ALLOW_EMPTY_PASSWORD: "yes", MYSQL_DATABASE: flarum }
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-retries=20
+    env:
+      AUTOMATIO_BASE_URL: http://127.0.0.1:8099/api/v1
+      PHP_CLI_SERVER_WORKERS: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, mbstring, dom, json, curl, intl, mysqli, pdo_mysql, zip, fileinfo
+          coverage: none
+      - run: git clone --depth 1 https://github.com/automatio-co/automatio-php
+      - name: Flarum with the plugin
+        run: |
+          W=$GITHUB_WORKSPACE
+          (sh tools/build.sh $W/automatio-php && git diff --exit-code js/dist)
+          composer create-project --no-interaction --no-progress flarum/flarum /tmp/site "${{ matrix.flarum }}"
+          cd /tmp/site
+          composer config repositories.client '{"type":"path","url":"'$W'/automatio-php","options":{"versions":{"automatio/automatio-php":"1.1.0"}}}'
+          composer config repositories.plugin '{"type":"path","url":"'$W'","options":{"versions":{"automatio/flarum-automatio":"1.0.0"}}}'
+          composer require --no-interaction --no-progress automatio/flarum-automatio:1.0.0
+          php flarum install -f $W/test/install.yml
+          php flarum extension:enable automatio-automatio
+          php flarum cache:clear
+          php $W/test/setup.php 127.0.0.1 3306 flarum
+          node $W/automatio-php/testing/fake-api.mjs 8099 &
+          php -S 127.0.0.1:8080 -t public > /tmp/server.log 2>&1 &
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: mkdir -p shots && node test/e2e.mjs
+      - if: always()
+        run: grep -vE 'Accepted|Closing| \[(200|301|302|303|304)\]' /tmp/server.log | tail -30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.php }}
+          path: shots

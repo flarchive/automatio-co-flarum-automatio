@@ -1,0 +1,28 @@
+{
+    "name": "automatio/flarum-automatio",
+    "description": "Research a question, write a post with sources, check a text or read a page from the composer, with the Automatio agent",
+    "type": "flarum-extension",
+    "license": "MIT",
+    "keywords": ["flarum", "extension", "automatio", "ai", "ai-agent", "research", "composer"],
+    "homepage": "https://github.com/automatio-co/flarum-automatio",
+    "authors": [{ "name": "Automatio", "email": "support@automatio.ai", "homepage": "https://automatio.ai" }],
+    "support": {
+        "issues": "https://github.com/automatio-co/flarum-automatio/issues",
+        "source": "https://github.com/automatio-co/flarum-automatio"
+    },
+    "require": {
+        "php": ">=8.3",
+        "automatio/automatio-php": "^1.1",
+        "flarum/core": "^2.0"
+    },
+    "autoload": { "psr-4": { "Automatio\\Flarum\\": "src/" } },
+    "extra": {
+        "flarum-extension": {
+            "title": "Automatio Research",
+            "category": "feature",
+            "icon": { "name": "fas fa-search", "backgroundColor": "#18181b", "color": "#fff" }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
