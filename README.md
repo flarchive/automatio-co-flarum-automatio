@@ -2,13 +2,14 @@
 
 > **Read-only archive of released versions of automatio/flarum-automatio.** Not for installation: use [Packagist](https://packagist.org/packages/automatio/flarum-automatio) or the [upstream repository](https://github.com/automatio-co/flarum-automatio).
 
-**0** versions archived · Latest: [`v1.0.1`](https://github.com/flarchive/automatio-co-flarum-automatio/tree/archive/v1.0.1) · License: `MIT` · Flarum: `^2.0`
+**2** versions archived · Latest: [`v1.0.1`](https://github.com/flarchive/automatio-co-flarum-automatio/tree/archive/v1.0.1) · License: `MIT` · Flarum: `^2.0`
 
 ## Archived Versions
 
 | Version | Released | Flarum | Source |
 |---|---|---|---|
-| — | — | — | — |
+| `v1.0.0` | 2026-12-30 | `^2.0` | [Browse](https://github.com/flarchive/automatio-co-flarum-automatio/tree/archive/v1.0.0) |
+| `v1.0.1` | 2026-12-31 | `^2.0` | [Browse](https://github.com/flarchive/automatio-co-flarum-automatio/tree/archive/v1.0.1) |
 
 Catalog entry: [packages/automatio-co-flarum-automatio.json](https://github.com/flarchive/archive-index/blob/main/packages/automatio-co-flarum-automatio.json)
 
