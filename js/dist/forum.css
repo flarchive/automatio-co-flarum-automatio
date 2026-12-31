@@ -1,0 +1,31 @@
+.automatio-desk{max-width:860px;font-size:14px;line-height:1.55}
+.automatio-desk__kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.automatio-desk__kind,.automatio-desk__button{display:inline-block;box-sizing:border-box;width:auto;margin:0;padding:7px 14px;border:1px solid #b9bec7;border-radius:6px;background:#fff;color:#1c2330;font:inherit;line-height:1.4;text-decoration:none;text-transform:none;cursor:pointer}
+.automatio-desk__kind:hover,.automatio-desk__button:hover{background:#f1f3f6;color:#1c2330}
+.automatio-desk__kind[aria-pressed="true"]{border-color:#1c2330;background:#1c2330;color:#fff}
+.automatio-desk__button--main,.automatio-desk__button--main:hover{border-color:#1c2330;background:#1c2330;color:#fff}
+.automatio-desk__kind:focus-visible,.automatio-desk__button:focus-visible,.automatio-desk__text:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+.automatio-desk__kind:disabled,.automatio-desk__button:disabled{opacity:.55;cursor:default}
+.automatio-desk__text{display:block;box-sizing:border-box;width:100%;max-width:none;height:auto;margin:0 0 10px;padding:9px 11px;border:1px solid #b9bec7;border-radius:6px;background:#fff;color:#1c2330;font:inherit;resize:vertical}
+.automatio-desk__state{min-height:1.5em;margin:12px 0}
+.automatio-desk__state--error{color:#b42318}
+.automatio-desk--busy .automatio-desk__state::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:automatio-desk-turn .9s linear infinite}
+@keyframes automatio-desk-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.automatio-desk--busy .automatio-desk__state::before{animation-duration:4s}}
+.automatio-desk__answer:not(:empty){margin:0 0 12px;padding:16px 20px;border:1px solid #dfe2e8;border-radius:8px;background:#fff;color:#1c2330;overflow-wrap:anywhere}
+.automatio-desk__answer h1{margin:0 0 .4em;font-size:21px}
+.automatio-desk__answer h2{margin:.9em 0 .4em;font-size:19px}
+.automatio-desk__answer h3{margin:.9em 0 .4em;font-size:16px}
+.automatio-desk__answer h4{margin:.9em 0 .4em;font-size:14px}
+.automatio-desk__answer table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.automatio-desk__answer th,.automatio-desk__answer td{padding:5px 9px;border:1px solid #dfe2e8;text-align:left;vertical-align:top}
+.automatio-desk__answer pre{overflow-x:auto}
+.automatio-desk__note{margin:14px 0 0;color:#5b6474;font-size:12.5px}
+.automatio-desk__actions{display:flex;flex-wrap:wrap;gap:8px}
+.automatio-desk__answer :first-child{margin-top:0}
+.automatio-desk__answer p{margin:0 0 .8em}
+.automatio-desk__answer ul{margin:0 0 .8em;padding-left:1.6em;list-style:disc outside}
+.automatio-desk__answer ol{margin:0 0 .8em;padding-left:1.6em;list-style:decimal outside}
+.automatio-desk__answer a{color:#0b57d0;text-decoration:underline}
+
+.AutomatioModal .automatio-desk { max-width: none; }

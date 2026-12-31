@@ -1,0 +1,9 @@
+automatio-automatio:
+  forum:
+    button: Research with Automatio
+    title: Research
+    intro: The agent searches the web, opens pages and writes the answer with its sources. Insert puts it into your post.
+  admin:
+    key: Automatio API key
+    key_help: Make one at automatio.ai/integrations with agent runs switched on and a credit limit. The key stays on the server.
+    permission: Research with Automatio in the composer

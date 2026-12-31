@@ -1,0 +1,18 @@
+debug: true
+baseUrl: http://127.0.0.1:8080
+databaseConfiguration:
+  driver: mysql
+  host: 127.0.0.1
+  port: 3306
+  database: flarum
+  username: root
+  password: ""
+  prefix: ""
+adminUser:
+  username: boss
+  password: Test-password-1
+  password_confirmation: Test-password-1
+  email: boss@example.com
+settings:
+  forum_title: Test forum
+  mail_driver: log
